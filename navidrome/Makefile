@@ -32,7 +32,7 @@ UI_TARBALL=$(PKG_NAME)-$(PKG_VERSION)-ui-build.tar.gz
 define Download/ui_files
   FILE:=$(UI_TARBALL)
   URL_FILE:=build.tar.gz
-  URL:=@GITHUB/q234rty/navidrome/releases/download/v$(PKG_VERSION)
+  URL:=https://github.com/q234rty/navidrome/releases/download/v$(PKG_VERSION)
   HASH:=85328e732fe50e18de391fc15644802dae70b4b6d978ce5343d8d5a8d65ea142
 endef
 
