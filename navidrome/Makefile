@@ -5,7 +5,7 @@ PKG_VERSION:=0.65.0
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
-PKG_SOURCE_URL:=https://github.com/navidrome/navidrome/archive/refs/tags/v$(PKG_VERSION).tar.gz？
+PKG_SOURCE_URL:=https://github.com/navidrome/navidrome/archive/refs/tags/v$(PKG_VERSION).tar.gz?
 PKG_HASH:=38d2dbc43168f8e2952483a2d06555b48afd563b7d424ccea364b18bb0eab622
 PKG_GIT_SHA:=b2debbb31c4c75cfede0c9f757c1abd03de476d4
 
