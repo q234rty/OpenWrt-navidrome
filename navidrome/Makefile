@@ -59,7 +59,7 @@ define Package/navidrome/install
 	$(call GoPackage/Package/Install/Bin,$(1))
 	$(INSTALL_DIR) $(1)/etc/init.d $(1)/etc/navidrome
 	$(INSTALL_BIN) ./files/navidrome $(1)/etc/init.d/navidrome
-	$(INSTALL_CONF) ./files/navidrome.toml $(1)/etc/navidrome/navidrome.toml
+	$(INSTALL_CONF) ./files/config.toml $(1)/etc/navidrome/navidrome.toml
 endef
 
 define Build/Prepare
