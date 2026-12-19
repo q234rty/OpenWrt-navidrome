@@ -22,7 +22,7 @@ PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
 GO_PKG:=github.com/navidrome/navidrome
 GO_PKG_BUILD_PKG:=github.com/navidrome/navidrome
 GO_PKG_LDFLAGS_X:=$(GO_PKG)/consts.gitTag=$(PKG_BUILD_VERSION) $(GO_PKG)/consts.gitSha=$(PKG_GIT_SHA)
-GO_PKG_TAGS:=netgo,sqlite_fts5,libsqlite3
+GO_PKG_TAGS:=netgo,sqlite_fts5
 GO_PKG_INSTALL_BIN_PATH:=/usr/bin
 
 include $(INCLUDE_DIR)/package.mk
@@ -43,7 +43,7 @@ define Package/navidrome
   SUBMENU:=Streaming
   TITLE:=A web-based music collection server and streamer
   URL:=https://www.navidrome.org
-  DEPENDS:=$(GO_ARCH_DEPENDS) +taglib +ffmpeg +zlib +libsqlite3 +ca-bundle +zoneinfo-all
+  DEPENDS:=$(GO_ARCH_DEPENDS) +taglib +ffmpeg +zlib +ca-bundle +zoneinfo-all
   USERID:=navidrome=4533:navidrome=4533
 endef
 
