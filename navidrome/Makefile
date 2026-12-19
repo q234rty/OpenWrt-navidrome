@@ -12,7 +12,7 @@ PKG_GIT_SHA:=b2debbb31c4c75cfede0c9f757c1abd03de476d4
 PKG_LICENSE:=GPL-3.0-only
 PKG_MAINTAINER:=q234 rty <q23456yuiop@gmail.com>
 
-PKG_BUILD_DEPENDS:=golang/host
+PKG_BUILD_DEPENDS:=golang1.27/host
 PKG_BUILD_PARALLEL:=1
 PKG_BUILD_FLAGS:=no-mips16
 
