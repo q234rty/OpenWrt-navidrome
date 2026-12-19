@@ -64,6 +64,7 @@ endef
 
 define Build/Prepare
 	$(call Build/Prepare/Default)
+	sed -i -E 's/^go 1\.[0-9]+(\.[0-9]+)?/go 1.26/' $(PKG_BUILD_DIR)/go.mod
 	rm -rf $(PKG_BUILD_DIR)/ui/build
 	mkdir -p $(PKG_BUILD_DIR)/ui/build
 	$(TAR) -xzf "$(DL_DIR)/$(UI_TARBALL)" -C $(PKG_BUILD_DIR)/ui/build
