@@ -1,0 +1,55 @@
+#!/bin/sh /etc/rc.common
+
+USE_PROCD=1
+START=99
+STOP=10
+
+PROG="/usr/bin/navidrome"
+CONF="/etc/navidrome/navidrome.toml"
+
+get_toml_val() {
+	sed -n "s/^[[:space:]]*${1}[[:space:]]*=[[:space:]]*[\"']\([^\"']*\)[\"'].*/\1/p" "$CONF" | head -n 1
+}
+
+start_service() {
+	[ -x "$PROG" ] || return 1
+
+	if [ ! -f "$CONF" ]; then
+		logger -p daemon.err -t navidrome "Config file not found: $CONF"
+		return 1
+	fi
+
+	local data_dir music_dir cache_dir
+	data_dir=$(get_toml_val "DataFolder")
+	music_dir=$(get_toml_val "MusicFolder")
+	cache_dir=$(get_toml_val "CacheFolder")
+
+	if [ -z "$data_dir" ] || [ -z "$music_dir" ]; then
+		logger -p daemon.err -t navidrome "DataFolder or MusicFolder is not configured in $CONF"
+		return 1
+	fi
+
+	if [ ! -d "$music_dir" ]; then
+		logger -p daemon.err -t navidrome "MusicFolder does not exist: $music_dir"
+		return 1
+	fi
+
+	mkdir -p "$data_dir" || return 1
+	chown -R navidrome:navidrome "$data_dir"
+
+	if [ -n "$cache_dir" ]; then
+		mkdir -p "$cache_dir" || return 1
+		chown -R navidrome:navidrome "$cache_dir"
+	fi
+
+	procd_open_instance
+	procd_set_param command "$PROG" --configfile "$CONF"
+	procd_set_param respawn
+	procd_set_param stdout 1
+	procd_set_param stderr 1
+	procd_set_param file "$CONF"
+	procd_set_param user navidrome
+	procd_set_param term_timeout 15
+	procd_close_instance
+}
+
