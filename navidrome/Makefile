@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=navidrome
-PKG_VERSION:=0.65.0
-PKG_RELEASE:=2
+PKG_VERSION:=0.66.0
+PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://github.com/navidrome/navidrome/archive/refs/tags/v$(PKG_VERSION).tar.gz?
-PKG_HASH:=38d2dbc43168f8e2952483a2d06555b48afd563b7d424ccea364b18bb0eab622
-PKG_GIT_SHA:=b2debbb31c4c75cfede0c9f757c1abd03de476d4
+PKG_HASH:=d309a27808e596e8f1b5ac166a7052c34fe952a5afe75a01b1d3010b002afcee
+PKG_GIT_SHA:=759695ae53a36c004b48eb7ba3ddc2b87765c092
 
 PKG_LICENSE:=GPL-3.0-only
 PKG_MAINTAINER:=q234 rty <q23456yuiop@gmail.com>
@@ -33,7 +33,7 @@ define Download/ui_files
   FILE:=$(UI_TARBALL)
   URL_FILE:=build.tar.gz
   URL:=https://github.com/q234rty/navidrome/releases/download/v$(PKG_VERSION)
-  HASH:=85328e732fe50e18de391fc15644802dae70b4b6d978ce5343d8d5a8d65ea142
+  HASH:=ccb6a716b8fc197ebc13f8181463d4255171308792a23cdf375406dae1781b34
 endef
 
 $(eval $(call Download,ui_files))
